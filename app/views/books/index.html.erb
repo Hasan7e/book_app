@@ -41,7 +41,7 @@
     <%= star_row(book.average_score) %>
   </div>
 
-  <!-- Small meta line (optional) -->
+  <!-- Small meta line -->
   <p class="card-text text-muted mb-2">
     <%= number_with_precision(book.average_score, precision: 1) %>/5
     • <%= pluralize(book.reviews.size, "review") %>
@@ -79,8 +79,7 @@
 <% else %>
   <div class="alert alert-info">
     No books yet.
-    <%# If you have new/create routes for books, you can show a quick link: %>
-    <%#= link_to "Add one", new_book_path, class: "alert-link" %>
+    
   </div>
 <% end %>
 

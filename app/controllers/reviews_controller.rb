@@ -7,7 +7,7 @@ class ReviewsController < ApplicationController
   before_action :require_over16!, only: [ :create, :update, :destroy ]
 
 
-  # If someone visits /books/:book_id/reviews/new, send them to the book page form
+  # If someone visits /books/:book_id/reviews/new, will send them to the book page form
   def new
     redirect_to book_path(@book, anchor: "review-form")
   end
@@ -22,7 +22,7 @@ class ReviewsController < ApplicationController
     end
   end
 
-  # Keep “edit” on the same page; just jump to the form
+  # Keeping “edit” on the same page; but will jump to the form
   def edit
     redirect_to book_path(@book, anchor: "review-form")
   end
@@ -58,7 +58,7 @@ class ReviewsController < ApplicationController
 
   def require_over16!
     unless current_user&.date_of_birth && AgeGuard.over?(current_user.date_of_birth, 16, today: Time.zone.today)
-      # Re-render the same combined page with a friendly alert
+      # Re-rendering the same combined page with a friendly alert
       if request.post? || request.patch? || request.put? || request.delete?
         redirect_to book_path(@book, anchor: "review-form"),
           alert: "Sorry, you must be over 16 to leave a review."

@@ -22,6 +22,10 @@
 .DS_Store
 
 
+*.sql
+*.sqlite3
+
+
 # Ignore all logfiles and tempfiles.
 /log/*
 /tmp/*

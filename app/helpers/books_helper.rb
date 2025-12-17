@@ -1,5 +1,5 @@
 module BooksHelper
-    # Renders 0–5 stars from a numeric score (e.g., 4.2 → ★★★★☆)
+    # Renders 0–5 stars from a numeric score
     def star_row(score)
       filled = score.to_f.round.clamp(0, 5)
       empty  = 5 - filled

@@ -6,7 +6,7 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest
     @review = reviews(:one)
     @user = users(:one)
 
-    # ensure user meets over16 validation
+    # need to ensure user meets over16 validation
     @user.update!(date_of_birth: 20.years.ago.to_date)
 
     sign_in @user

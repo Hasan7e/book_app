@@ -15,7 +15,7 @@ class ReviewsTest < ApplicationSystemTestCase
   test "visiting the book page shows review section" do
     sign_in_user
     visit book_url(@book, anchor: "review-form")
-    assert_selector "div.card-header" # "Edit your review" or "Write a review"
+    assert_selector "div.card-header" # which is "Edit your review" or "Write a review"
   end
 
   test "should create review" do

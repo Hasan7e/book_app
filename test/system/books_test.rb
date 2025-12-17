@@ -8,14 +8,14 @@ class BooksTest < ApplicationSystemTestCase
   test "visiting the index" do
     visit books_url
 
-    # Your real page title, NOT scaffold "Books"
+    # assert page titlle
     assert_selector "h1", text: "Read something that really cross your mind?"
   end
 
   test "viewing a book" do
     visit book_url(@book, anchor: "review-form")
 
-    # Your UI shows the book name
+    # UI shows the book name
     assert_text @book.name
   end
 end
